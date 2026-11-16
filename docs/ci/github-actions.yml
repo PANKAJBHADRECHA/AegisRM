@@ -1,0 +1,44 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Python ${{ matrix.python }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.11', '3.13']
+    env:
+      RM_ENABLE_AUDIO: '0'
+      RM_ENABLE_TEXT: '0'
+      RM_PROVIDER_MODE: disabled
+      RM_PROVIDER_KILL_SWITCH: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Python regression suite
+        run: python -m unittest discover -s tests -v
+      - name: JavaScript transport contracts
+        run: node --test tests/rm_client.test.js
+      - name: Browser script syntax
+        run: |
+          node --check ai_rm/rm.js
+          node --check ai_rm/rm-client.js
+      - name: Verify patch formatting
+        run: git diff --check

@@ -1,0 +1,31 @@
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Runtime state, recordings and local output
+work/
+*.sqlite3*
+*.db
+*.db-shm
+*.db-wal
+*.log
+*.wav
+*.mp3
+*.webm
+
+# Python and local environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.coverage
+htmlcov/
+.pytest_cache/
+
+# Editor and operating-system files
+.DS_Store
+.idea/
+.vscode/

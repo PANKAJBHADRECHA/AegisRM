@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AegisRM · RM workbench</title>
+<link rel="stylesheet" href="/rm.css">
+<script defer src="/rm-client.js"></script><script defer src="/rm.js"></script>
+</head>
+<body>
+<a class="skip" href="#workspace">Skip to workspace</a>
+<header><div><strong>AegisRM</strong><span>Relationship manager workbench</span></div><nav aria-label="Labs"><a href="/rm" aria-current="page">RM workbench</a><a href="/">Conversation &amp; Collections</a></nav></header>
+<main id="workspace">
+<div class="notice"><strong>Synthetic data only · no real customer use</strong><p>Fictional product learning, not advice or an application. Approval publishes only to this simulation. Handoffs do not contact staff. External calls are disabled in this workbench.</p></div>
+<section class="card" aria-labelledby="connectionTitle">
+<h1 id="connectionTitle">Explore a conversation. Review before publishing.</h1>
+<p>Play the fictional customer or work through your assigned RM inbox. Credentials stay in page memory; enter them again after reloading.</p>
+<form id="connectForm" class="connection">
+<label>Workspace role<select id="role"><option value="customer">Fictional customer</option><option value="rm">Assigned RM</option><option value="operator">Operator (offline controls)</option></select></label>
+<label>Customer token<input id="customerToken" type="password" autocomplete="off" spellcheck="false" placeholder="RM_CUSTOMER_TOKEN"></label>
+<label>RM token<input id="rmToken" type="password" autocomplete="off" spellcheck="false" placeholder="RM_RM_TOKEN"></label>
+<label>Operator token<input id="operatorToken" type="password" autocomplete="off" spellcheck="false" placeholder="RM_OPERATOR_TOKEN"></label>
+<button type="submit">Connect / switch role</button><button id="disconnect" type="button" class="secondary">Disconnect &amp; forget session</button>
+</form>
+<p id="connectionStatus" role="status">Not connected.</p>
+<p id="previewNotice" class="notice" hidden>Local preview mode: fictional local identities are filled in for you. Synthetic data only — no bank, no real customer.</p>
+</section>
+<div id="error" role="alert" tabindex="-1"></div><p id="feedback" role="status" aria-live="polite"></p>
+<section id="retryPanel" class="notice" hidden aria-label="Uncertain command">
+<p id="retryDescription">The last command may have reached the server. Retry the original request, not a new command.</p>
+<button id="retry">Retry exact command</button><button id="retrySafety" hidden>Retry exact safety command</button>
+</section>
+<div class="layout">
+<aside class="card" aria-labelledby="sessionsTitle">
+<h2 id="sessionsTitle">Your sessions</h2><button id="refreshInbox" disabled class="secondary">Refresh sessions</button>
+<div id="inbox" class="stack"><p>Connect to see authorized sessions.</p></div>
+<form id="createForm" hidden><label>Fictional scenario<select id="scenario"></select></label><p id="scenarioDescription"></p><button id="create">Start synthetic session</button></form>
+</aside>
+<div class="stack">
+<section class="card" aria-labelledby="stateTitle"><div class="heading"><h2 id="stateTitle">Conversation &amp; state</h2><button id="refresh" disabled class="secondary">Reload session</button></div>
+<div id="state"><p>Select a session.</p></div>
+<h3>Permitted actions</h3><p class="muted">These controls come from the server&rsquo;s allowed-events projection. A disallowed action is not offered here and is still rejected by the server if forced.</p><div id="allowedActions" class="actions" aria-label="Server-permitted actions"></div>
+<div id="customerActions" hidden>
+<p id="disclosure"></p><div class="actions"><button id="consent">Give simulation consent</button><button id="stop" class="danger">Stop conversation</button><button id="withdraw" class="danger">Withdraw consent</button></div>
+<form id="turnForm"><label for="message">Fictional customer response</label><textarea id="message" maxlength="4000" rows="3" placeholder="I'd like to understand a credit card, not apply." required></textarea><button id="send">Submit response</button></form>
+<p class="muted">Use explicit learning statements. Bare “yes” does not confirm facts. Confirm them below. Submitted customer text is not stored in browser history; reload shows server event reasons instead.</p>
+</div>
+<h3>Approved customer messages</h3><p>Pending suggestions never appear here. Historical messages are not new approvals.</p><div id="publications" class="stack"></div>
+<h3>Customer input / event history</h3><div id="history"></div>
+</section>
+<section class="card" aria-labelledby="factsTitle"><h2 id="factsTitle">Needs &amp; explicit facts</h2><p>Pending facts do not guide product explanations. A correction creates a pending replacement and invalidates old suggestions.</p><div id="facts" class="stack"></div></section>
+<section id="reviewSection" class="card" aria-labelledby="reviewTitle"><h2 id="reviewTitle">RM suggestions · not published</h2><p id="reviewHelp">Only the assigned RM can inspect and review pending suggestions.</p><div id="drafts" class="stack"></div></section>
+<section class="card" aria-labelledby="inspectorTitle"><h2 id="inspectorTitle">Inspector</h2><p class="notice">Local deterministic mode. External calls disabled. Offline job reservations and fake-unit accounting exist below; live prices, live spend and real provider usage are not implemented, and unknown cost is never treated as zero.</p><div id="inspector"></div></section>
+<section id="offlineOpsSection" class="card" aria-labelledby="offlineOpsTitle"><div class="heading"><h2 id="offlineOpsTitle">Offline jobs, audio &amp; provider controls</h2><button id="refreshOps" disabled class="secondary">Refresh offline status</button></div>
+<p class="notice">Offline simulation only. Accounting units are <strong>fake microcredits</strong>, not money. Live provider dispatch is <strong>blocked</strong>; a placeholder or missing key fails with <code>PLACEHOLDER_KEY</code> or <code>LIVE_NOT_READY</code>. Queued work only runs when the operator runs the offline worker; there are no automatic or paid retries.</p>
+<div id="providerControls" class="stack"></div>
+<div id="offlineOps" class="stack"><p>Connect as the customer, RM or operator to see available offline controls.</p></div>
+</section>
+</div></div>
+</main></body></html>
