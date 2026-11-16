@@ -13,7 +13,7 @@ node --check ai_rm/rm.js
 node --check ai_rm/rm-client.js
 ```
 
-The Python suite invokes the browser transport checks when Node is available; the standalone Node command also makes those results easy to inspect. A missing Node executable is reported as a skip in the relevant Python check. GitHub Actions runs both runtimes explicitly.
+The Python suite invokes the browser transport checks when Node is available; the standalone Node command also makes those results easy to inspect. A missing Node executable is reported as a skip in the relevant Python check. The optional [GitHub Actions template](docs/ci/github-actions.yml) runs both runtimes explicitly once installed with workflow permission.
 
 Baseline verification on 27 November 2026: **144 Python tests passed; 8 JavaScript transport tests passed** on the exported workbench source. Current command output is authoritative; these are historical counts, not a guarantee about a later revision.
 
